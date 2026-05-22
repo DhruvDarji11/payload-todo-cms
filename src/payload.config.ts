@@ -11,7 +11,6 @@ import { Tasks } from './collections/Tasks'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
-console.log('11111111111111111', { env: process.env.DATABASE_URI })
 export default buildConfig({
   admin: {
     user: Users.slug,
