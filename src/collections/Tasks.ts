@@ -1,5 +1,6 @@
 import { isLoggedIn } from '@/access/isLoggedIn'
 import { isloggedInOrAdmin } from '@/access/isLoggedInOrAdmin'
+import { setTaskOwner } from '@/hooks/setTaskOwner'
 import type { CollectionConfig } from 'payload'
 
 export const Tasks: CollectionConfig = {
@@ -13,6 +14,9 @@ export const Tasks: CollectionConfig = {
     create: isLoggedIn,
     update: isloggedInOrAdmin,
     delete: isloggedInOrAdmin,
+  },
+  hooks: {
+    beforeChange: [setTaskOwner],
   },
 
   fields: [
