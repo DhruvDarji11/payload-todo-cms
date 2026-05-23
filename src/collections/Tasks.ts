@@ -1,3 +1,5 @@
+import { isLoggedIn } from '@/access/isLoggedIn'
+import { isloggedInOrAdmin } from '@/access/isLoggedInOrAdmin'
 import type { CollectionConfig } from 'payload'
 
 export const Tasks: CollectionConfig = {
@@ -5,6 +7,12 @@ export const Tasks: CollectionConfig = {
 
   admin: {
     useAsTitle: 'title',
+  },
+  access: {
+    read: isloggedInOrAdmin,
+    create: isLoggedIn,
+    update: isloggedInOrAdmin,
+    delete: isloggedInOrAdmin,
   },
 
   fields: [
@@ -50,6 +58,12 @@ export const Tasks: CollectionConfig = {
     {
       name: 'description',
       type: 'textarea',
+    },
+    {
+      name: 'owner',
+      type: 'relationship',
+      relationTo: 'users',
+      required: true,
     },
   ],
 }

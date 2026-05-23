@@ -1,3 +1,6 @@
+import { isAdmin } from '@/access/isAdmin'
+import { isLoggedIn } from '@/access/isLoggedIn'
+import { isloggedInOrAdmin } from '@/access/isLoggedInOrAdmin'
 import type { CollectionConfig } from 'payload'
 
 export const Users: CollectionConfig = {
@@ -6,6 +9,12 @@ export const Users: CollectionConfig = {
     useAsTitle: 'email',
   },
   auth: true,
+  access: {
+    read: isLoggedIn,
+    create: isLoggedIn,
+    update: isloggedInOrAdmin,
+    delete: isAdmin,
+  },
   fields: [
     {
       name: 'role',

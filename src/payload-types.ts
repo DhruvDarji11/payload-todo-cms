@@ -175,6 +175,7 @@ export interface Task {
   priority?: number | null;
   dueDate?: string | null;
   description?: string | null;
+  owner: string | User;
   updatedAt: string;
   createdAt: string;
 }
@@ -307,6 +308,7 @@ export interface TasksSelect<T extends boolean = true> {
   priority?: T;
   dueDate?: T;
   description?: T;
+  owner?: T;
   updatedAt?: T;
   createdAt?: T;
 }
