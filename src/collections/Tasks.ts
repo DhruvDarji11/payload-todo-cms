@@ -1,6 +1,10 @@
 import { isLoggedIn } from '@/access/isLoggedIn'
 import { isloggedInOrAdmin } from '@/access/isLoggedInOrAdmin'
+import { createSlug } from '@/hooks/createSlug'
+import { preventDelete } from '@/hooks/preventDelete'
+import { preventDuplicateTask } from '@/hooks/preventDuplicateTask'
 import { setTaskOwner } from '@/hooks/setTaskOwner'
+import { validateTask } from '@/hooks/validateTask'
 import type { CollectionConfig } from 'payload'
 
 export const Tasks: CollectionConfig = {
@@ -16,7 +20,8 @@ export const Tasks: CollectionConfig = {
     delete: isloggedInOrAdmin,
   },
   hooks: {
-    beforeChange: [setTaskOwner],
+    beforeChange: [setTaskOwner, createSlug, validateTask, preventDuplicateTask],
+    beforeDelete: [preventDelete],
   },
 
   fields: [
@@ -68,6 +73,11 @@ export const Tasks: CollectionConfig = {
       type: 'relationship',
       relationTo: 'users',
       required: true,
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      unique: true,
     },
   ],
 }

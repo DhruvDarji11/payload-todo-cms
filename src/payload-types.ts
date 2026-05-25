@@ -176,6 +176,7 @@ export interface Task {
   dueDate?: string | null;
   description?: string | null;
   owner: string | User;
+  slug?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -309,6 +310,7 @@ export interface TasksSelect<T extends boolean = true> {
   dueDate?: T;
   description?: T;
   owner?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }
