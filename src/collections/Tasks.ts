@@ -75,6 +75,17 @@ export const Tasks: CollectionConfig = {
       required: true,
     },
     {
+      name: 'category',
+      type: 'relationship',
+      relationTo: 'categories',
+    },
+    {
+      name: 'tags',
+      type: 'relationship',
+      relationTo: 'tags',
+      hasMany: true,
+    },
+    {
       name: 'slug',
       type: 'text',
       unique: true,
